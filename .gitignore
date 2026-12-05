@@ -1,0 +1,6 @@
+voice-models/
+out/
+brand-assets/
+__pycache__/
+.env*
+.venv*/

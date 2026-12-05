@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trinity Viral Studio</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="dot"></span>Trinity Viral Studio</div>
+  <div class="hint">Free mode · nothing posts without your approval</div>
+</header>
+
+<main class="layout">
+  <aside class="pages panel">
+    <h2>Pages</h2>
+    <ul id="pageList" class="list"></ul>
+    <form id="newPage" class="stack">
+      <h3>New page</h3>
+      <label>Name <input id="npSlug" placeholder="membrane-roof-stories" pattern="[a-z0-9][a-z0-9-]{1,40}" required></label>
+      <label>Brand <select id="npBrand"></select></label>
+      <label>Idea (optional) <textarea id="npIdea" rows="3" placeholder="What the page is about"></textarea></label>
+      <button class="btn primary" type="submit">Create page</button>
+    </form>
+  </aside>
+
+  <section class="work" id="work">
+    <div class="empty panel" id="emptyState">
+      <h2>Start with a page</h2>
+      <p>Create one on the left, or open an existing one. Each page is one Instagram account for one brand.</p>
+    </div>
+
+    <div id="pageView" hidden>
+      <div class="panel head">
+        <div>
+          <h2 id="pvTitle"></h2>
+          <div class="muted" id="pvBrand"></div>
+        </div>
+        <a class="btn" id="pvPreview" target="_blank" rel="noopener">Open profile preview</a>
+      </div>
+
+      <ol class="steps" id="steps" aria-label="Steps"></ol>
+
+      <div class="panel">
+        <h3>1 · Concept</h3>
+        <p class="muted">Ask the assistant to write the concept (who it's for, the series formula, the look, 10 first ideas). It saves to concept.md.</p>
+        <pre id="pvConcept" class="concept"></pre>
+        <button class="btn" data-ask="Write concept.md for this page now. Ask me first if you need to know the audience.">Ask the assistant to write it</button>
+      </div>
+
+      <div class="panel">
+        <h3>2 · Packaging</h3>
+        <div class="grid2">
+          <form id="pkg" class="stack">
+            <label>Handle <input id="pkHandle" placeholder="handle"></label>
+            <label>Display name <input id="pkName"></label>
+            <label>Category <input id="pkCat" placeholder="Roofing contractor"></label>
+            <label>Bio (three short lines) <textarea id="pkBio" rows="3"></textarea></label>
+            <button class="btn primary" type="submit">Save packaging</button>
+          </form>
+          <div class="stack">
+            <label>Check handles (free) <textarea id="hcList" rows="3" placeholder="name1, name2, name3"></textarea></label>
+            <div class="row">
+              <button class="btn" id="hcRun" type="button">Check handles</button>
+              <button class="btn" type="button" data-ask="Propose 20 short, ownable Instagram handles for this page (no numbers), as one comma-separated line.">Suggest handles</button>
+            </div>
+            <pre id="hcOut" class="log" aria-live="polite"></pre>
+            <p class="muted small">"taken" is certain. "maybe-free" means no public profile — confirm in the Instagram app.</p>
+            <label class="file">Profile picture <input type="file" id="avatarIn" accept="image/*"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>3 · Reels from real photos</h3>
+        <label class="file">Add photos <input type="file" id="photoIn" accept="image/*" multiple></label>
+        <p class="muted small">Tap photos in the order you want them (up to 12). Each gets one smooth camera move.</p>
+        <div id="photoGrid" class="photos"></div>
+        <form id="reelForm" class="row wrap">
+          <input id="rTitle" placeholder="Title on the first seconds (optional)" maxlength="120">
+          <label class="inline">Seconds per photo <input id="rSecs" type="number" min="2" max="8" step="0.5" value="4"></label>
+          <button class="btn primary" type="submit" id="rBtn">Build reel</button>
+        </form>
+        <div id="reelMsg" class="muted" aria-live="polite"></div>
+        <div id="reels" class="reels"></div>
+      </div>
+
+      <div class="panel">
+        <h3>4 · Motion · camera moves on one photo</h3>
+        <p class="muted small">Tap ONE photo above, then a camera move. The photo becomes 3D (depth) and the camera flies through it. Only what is in the photo moves. Free, made on this Mac.</p>
+        <div id="moveGrid" class="moves" role="radiogroup" aria-label="Camera move"></div>
+        <form id="motionForm" class="row wrap">
+          <label class="inline">Shape <select id="mAspect"><option>9:16</option><option>4:5</option><option>1:1</option><option>16:9</option></select></label>
+          <label class="inline">Seconds <input id="mSecs" type="number" min="2" max="10" step="0.5" value="4"></label>
+          <label class="inline"><input id="mLogo" type="checkbox" checked> Logo</label>
+          <button class="btn primary" type="submit" id="mBtn">Make the clip</button>
+        </form>
+        <div id="motionMsg" class="muted" aria-live="polite"></div>
+        <div id="motion" class="reels"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="chat panel">
+    <h2>Assistant</h2>
+    <div id="chatLog" class="chatlog" aria-live="polite"></div>
+    <form id="chatForm" class="chatform">
+      <textarea id="chatIn" rows="3" placeholder="Ask about this page…" disabled></textarea>
+      <button class="btn primary" id="chatBtn" disabled>Send</button>
+    </form>
+  </aside>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="/ui/app.js"></script>
+</body>
+</html>

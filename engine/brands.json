@@ -1,0 +1,44 @@
+{
+  "membrane": {
+    "name": "Membrane Roofing Systems",
+    "language": "English (New Zealand)",
+    "photos": ["~/projects/trinity-media", "~/Desktop/membrane roofing system- plan /carousel-5-signs/projetos fotos"],
+    "look": "Real job-site photos only. Navy and gold, Playfair serif titles in cream and gold, gold pill CTA. Premium, calm, trustworthy.",
+    "rules": ["Never fabricate figures, savings or warranties on screen", "Real photos only, no vector motion-graphics reels", "Times are NZ time", "Experience claim '12+ years' belongs to the owner personally, not the company"]
+  },
+  "earthberry": {
+    "name": "Earth Berry",
+    "language": "Portuguese (Brazil) captions, English hashtags allowed",
+    "photos": ["~/Desktop/EarthBerry-Content", "~/projects/trinity-media"],
+    "look": "Premium coastal surf and skate lifestyle, Portugal. Real photos with people, logo on every video, futuristic font, current Instagram music.",
+    "rules": ["Real photos with people, never flat cards or video stills", "Logo on every video", "Surfin = co-branded bowls/cups; Lufi, A.S.B, Portugal Surf School = plain EB pots"]
+  },
+  "dalmeida-properties": {
+    "name": "D'Almeida Properties",
+    "language": "Portuguese (Portugal)",
+    "photos": ["~/projects/trinity-media"],
+    "look": "Luxury real estate, Cascais. Quiet, refined, dark with the crest. Real listing photos.",
+    "rules": ["pt-PT only", "Never invent energy-certificate numbers or prices", "Draft-first posting"]
+  },
+  "dalmeida-construcao": {
+    "name": "D'Almeida Construção",
+    "language": "Portuguese (Portugal)",
+    "photos": ["~/projects/trinity-media"],
+    "look": "Futuristic dark glass with neon green, real before/after job photos.",
+    "rules": ["pt-PT only", "Autonomous posting applies to the existing Zernio account only, not to new pages", "Replies always draft-first"]
+  },
+  "trinity": {
+    "name": "Trinity AI Agency",
+    "language": "Portuguese (Brazil) or English",
+    "photos": [],
+    "look": "Built-with-agents: real screen recordings and the OS dashboards.",
+    "rules": ["Show real work only", "No invented client results"]
+  },
+  "custom": {
+    "name": "Custom theme page",
+    "language": "English",
+    "photos": [],
+    "look": "Defined in concept.md.",
+    "rules": ["No fabricated claims", "Label AI content as AI content"]
+  }
+}
